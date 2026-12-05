@@ -29,7 +29,7 @@ npm run android:apk    # 本地出 debug APK（需 JDK21 + Android SDK 37）
 
 ## 构建环境
 
-- Node.js ≥ 22
+- Node.js ≥ 24（`@capacitor/cli` 9.x 硬性要求，Node 22 无法执行 `cap sync`）
 - JDK 21
 - Android SDK：platform 37、build-tools 37.0.0
 - 环境变量：`JAVA_HOME`、`ANDROID_HOME`

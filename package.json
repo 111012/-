@@ -4,6 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Infinite-canvas branching chat client for Android (React Flow + Capacitor + DeepSeek API)",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
