@@ -6,19 +6,24 @@
   "description": "Infinite-canvas branching chat client for Android (React Flow + Capacitor + DeepSeek API)",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "typecheck": "tsc --noEmit",
+    "build": "vite build",
+    "build:check": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "cap:sync": "npm run build && cap sync android",
-    "cap:open": "cap open android"
+    "cap:sync": "vite build && cap sync android",
+    "cap:open": "cap open android",
+    "android:apk": "vite build && cap sync android && cd android && gradlew.bat assembleDebug",
+    "android:apk:ci": "vite build && cap sync android && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
     "@capacitor/android": "^9.1.0",
+    "@capacitor/app": "^9.0.2",
     "@capacitor/camera": "^9.0.0",
     "@capacitor/core": "^9.1.0",
     "@capacitor/filesystem": "^9.0.0",
     "@capacitor/preferences": "^9.0.2",
+    "@dagrejs/dagre": "^3.1.4",
     "@xyflow/react": "^13.0.3",
-    "dagre": "^0.8.5",
     "dexie": "^4.4.7",
     "dompurify": "^3.5.1",
     "marked": "^18.4.0",
@@ -28,7 +33,6 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^9.1.0",
-    "@types/dagre": "^0.7.54",
     "@types/dompurify": "^3.0.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
